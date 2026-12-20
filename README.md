@@ -1,5 +1,5 @@
 # Industrial IoT Acquisition Node
-
+[![CI](https://github.com/RezeGH/industrial-iot-node/actions/workflows/ci.yml/badge.svg)](https://github.com/RezeGH/industrial-iot-node/actions/workflows/ci.yml)
 A small-scale industrial instrumentation chain built on an **ESP32-C3**: sensor acquisition, signal conditioning, alarm management and (next step) **Modbus TCP** supervision from a Raspberry Pi.
 
 The design follows practices from industrial control systems: fixed-period acquisition, 4-20 mA loop diagnostics (NAMUR NE43), alarm handling with acknowledgement (ISA-18.2 style), and a task watchdog that resets the node into a safe state if any task hangs.
