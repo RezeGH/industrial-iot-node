@@ -14,8 +14,6 @@ import socket
 import struct
 import sys
 import time
-import os
-os.system("")   # active les codes couleur et l'effacement d'écran sous Windows
 
 UNIT_ID = 1
 ALARMS = ["PRESSURE HIGH", "LEVEL LOW", "TEMP HIGH", "SENSOR FAULT"]

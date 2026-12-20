@@ -22,12 +22,20 @@ float mavg_push(moving_avg_t *f, float x)
     f->buf[f->idx] = x;
     f->sum += x;
     f->idx = (f->idx + 1) % FILTER_LEN;
+    if (f->idx == 0) {
+        /* Recompute the sum once per window: removes the floating-point drift that
+         * a running sum accumulates over days (it showed up as "-0.00 mA"). */
+        f->sum = 0.0f;
+        for (int i = 0; i < FILTER_LEN; i++) {
+            f->sum += f->buf[i];
+        }
+    }
     return f->sum / (float)f->count;
 }
 
 float mv_to_current_ma(int mv, float shunt_ohms)
 {
-    return (float)mv / shunt_ohms;  /* mV / ohm = mA */
+    return mv > 0 ? (float)mv / shunt_ohms : 0.0f;  /* mV / ohm = mA, never negative */
 }
 
 bool current_is_valid(float current_ma)

@@ -10,7 +10,7 @@
 #include "driver/gpio.h"
 #include "esp_adc/adc_oneshot.h"
 
-#define APP_VERSION "0.2.0"
+#define APP_VERSION "0.2.1"
 
 /* ---------------------------------------------------------------------------
  * Analog inputs (ADC1 only: ADC2 is not usable while Wi-Fi is running)

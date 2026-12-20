@@ -11,3 +11,7 @@ tests/test_logic
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Gateway secrets and Python cache
+gateway/.env
+__pycache__/

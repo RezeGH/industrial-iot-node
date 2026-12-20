@@ -1,6 +1,16 @@
 # Industrial IoT Acquisition Node
+<<<<<<< HEAD
 [![CI](https://github.com/RezeGH/industrial-iot-node/actions/workflows/ci.yml/badge.svg)](https://github.com/RezeGH/industrial-iot-node/actions/workflows/ci.yml)
 A small-scale industrial instrumentation chain built on an **ESP32-C3**: sensor acquisition, signal conditioning, alarm management and (next step) **Modbus TCP** supervision from a Raspberry Pi.
+=======
+
+A small-scale industrial instrumentation chain: an **ESP32-C3** field node (acquisition, signal conditioning, alarm management, **Modbus TCP** server) supervised by a **Raspberry Pi** gateway (Modbus polling, time-series history, Grafana dashboard).
+
+```
+ Sensors ──▶ ESP32-C3 node ──Modbus TCP / Wi-Fi──▶ Raspberry Pi gateway
+             FreeRTOS, alarms                      collector ──▶ InfluxDB ──▶ Grafana
+```
+>>>>>>> faf9c59 (v0.2.1: Raspberry Pi supervision gateway, Wi-Fi power save off)
 
 The design follows practices from industrial control systems: fixed-period acquisition, 4-20 mA loop diagnostics (NAMUR NE43), alarm handling with acknowledgement (ISA-18.2 style), and a task watchdog that resets the node into a safe state if any task hangs.
 
@@ -107,10 +117,28 @@ The signal conditioning and alarm logic contain no hardware dependency and are t
 make -C tests
 ```
 
+## Supervision gateway (Raspberry Pi)
+
+The `gateway/` folder runs a small SCADA stack with Docker Compose:
+
+| Service    | Role |
+|------------|------|
+| collector  | Python, standard library only: polls the node every second, decodes the register map, writes to InfluxDB. Records communication loss (`comm_ok = 0`) and frozen data (`stale = 1`, detected from the heartbeat register), reconnects with exponential backoff, buffers points if the database is unreachable. |
+| InfluxDB 2 | time-series storage, 30-day retention |
+| Grafana    | provisioned dashboard: status tiles, alarm state timeline, pressure / loop current / level / temperature trends with alarm thresholds |
+
+```bash
+cd gateway
+cp .env.example .env      # set NODE_HOST, passwords and a token (openssl rand -hex 32)
+docker compose up -d --build
+```
+
+Dashboard: `http://<pi-address>:3000`
+
 ## Roadmap
 
 - [x] Multi-task acquisition, processing, alarms, health supervision
 - [x] Host unit tests + CI
 - [x] Wi-Fi + Modbus TCP server exposing the process image, remote acknowledgement
-- [ ] Raspberry Pi gateway: Modbus polling, time-series storage, Grafana dashboard
+- [x] Raspberry Pi gateway: Modbus polling, time-series storage, Grafana dashboard
 - [ ] CAN bus link to a second node (ESP32-C3 TWAI ↔ Arduino + MCP2515)

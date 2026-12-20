@@ -65,6 +65,9 @@ esp_err_t network_start(void)
     ESP_RETURN_ON_ERROR(esp_wifi_set_mode(WIFI_MODE_STA), TAG, "mode");
     ESP_RETURN_ON_ERROR(esp_wifi_set_config(WIFI_IF_STA, &cfg), TAG, "config");
     ESP_RETURN_ON_ERROR(esp_wifi_start(), TAG, "start");
+    /* Mains-powered device: keep the radio always on. Default modem sleep adds
+     * 100-300 ms of latency to every Modbus request. */
+    ESP_RETURN_ON_ERROR(esp_wifi_set_ps(WIFI_PS_NONE), TAG, "power save");
 
     ESP_LOGI(TAG, "connecting to \"%s\"...", CONFIG_NODE_WIFI_SSID);
     return ESP_OK;
