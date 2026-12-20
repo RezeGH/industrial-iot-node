@@ -1,0 +1,3 @@
+dependencies:
+  # v1.x API (mbc_slave_init_tcp / mbc_slave_setup)
+  espressif/esp-modbus: "~1.0.18"

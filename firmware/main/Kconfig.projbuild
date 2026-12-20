@@ -1,0 +1,20 @@
+menu "Industrial IoT node"
+
+    config NODE_WIFI_SSID
+        string "Wi-Fi network name (SSID)"
+        default "my-wifi"
+        help
+            2.4 GHz network only: the ESP32-C3 does not support 5 GHz.
+
+    config NODE_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default "my-password"
+        help
+            Stored in sdkconfig, which is excluded from Git (.gitignore).
+
+    config NODE_MODBUS_PORT
+        int "Modbus TCP port"
+        default 502
+        range 1 65535
+
+endmenu

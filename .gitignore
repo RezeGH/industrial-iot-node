@@ -1,0 +1,13 @@
+# ESP-IDF build output
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+
+# Host tests
+tests/test_logic
+
+# Editors / OS
+.vscode/
+.DS_Store
+Thumbs.db

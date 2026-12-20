@@ -1,0 +1,15 @@
+CONFIG_IDF_TARGET="esp32c3"
+
+# 1 ms tick: precise vTaskDelayUntil periods
+CONFIG_FREERTOS_HZ=1000
+
+# Task watchdog: any registered task silent for 5 s resets the chip (fail-safe)
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=5
+CONFIG_ESP_TASK_WDT_PANIC=y
+
+# Detect stack overflows during development
+CONFIG_FREERTOS_CHECK_STACKOVERFLOW_CANARY=y
+
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
