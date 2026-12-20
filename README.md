@@ -1,8 +1,6 @@
 # Industrial IoT Acquisition Node
-<<<<<<< HEAD
+
 [![CI](https://github.com/RezeGH/industrial-iot-node/actions/workflows/ci.yml/badge.svg)](https://github.com/RezeGH/industrial-iot-node/actions/workflows/ci.yml)
-A small-scale industrial instrumentation chain built on an **ESP32-C3**: sensor acquisition, signal conditioning, alarm management and (next step) **Modbus TCP** supervision from a Raspberry Pi.
-=======
 
 A small-scale industrial instrumentation chain: an **ESP32-C3** field node (acquisition, signal conditioning, alarm management, **Modbus TCP** server) supervised by a **Raspberry Pi** gateway (Modbus polling, time-series history, Grafana dashboard).
 
@@ -10,22 +8,25 @@ A small-scale industrial instrumentation chain: an **ESP32-C3** field node (acqu
  Sensors ──▶ ESP32-C3 node ──Modbus TCP / Wi-Fi──▶ Raspberry Pi gateway
              FreeRTOS, alarms                      collector ──▶ InfluxDB ──▶ Grafana
 ```
->>>>>>> faf9c59 (v0.2.1: Raspberry Pi supervision gateway, Wi-Fi power save off)
-![Grafana supervision dashboard](docs/grafana-dashboard.png)
+
 The design follows practices from industrial control systems: fixed-period acquisition, 4-20 mA loop diagnostics (NAMUR NE43), alarm handling with acknowledgement (ISA-18.2 style), and a task watchdog that resets the node into a safe state if any task hangs.
+
+![Grafana supervision dashboard](docs/grafana-dashboard.png)
+
+*Live dashboard on the Raspberry Pi: the pressure loop goes out of the 3.8-20.5 mA range, so the pressure alarm is inhibited and a sensor fault is raised instead.*
 
 ## Architecture
 
 ```
  ┌─────────────┐  raw_sample_t   ┌─────────────┐  process_values_t  ┌─────────────┐
  │ Acquisition │ ──────────────▶ │ Processing  │ ─────────────────▶ │   Alarms    │──▶ lamp, buzzer
- │  (500 ms)   │     queue       │ filter,     │       queue        │ set points, │◀── ack button
+ │  (100 ms)   │     queue       │ filter,     │       queue        │ set points, │◀── ack button
  └─────────────┘                 │ scaling,    │                    │ hysteresis, │
    ADC, DHT11                    │ diagnostics │                    │ ISA-18.2    │
                                  └──────┬──────┘                    └──────┬──────┘
                                         ▼                                  ▼
                                  ┌────────────────────────────────────────────┐
-                                 │  Process image (mutex-protected snapshot)  │◀── Modbus TCP server (next)
+                                 │  Process image (mutex-protected snapshot)  │◀── Modbus TCP server
                                  └────────────────────────────────────────────┘
                                         ▲
                                  ┌──────┴──────┐
