@@ -11,7 +11,7 @@ A small-scale industrial instrumentation chain: an **ESP32-C3** field node (acqu
              FreeRTOS, alarms                      collector ──▶ InfluxDB ──▶ Grafana
 ```
 >>>>>>> faf9c59 (v0.2.1: Raspberry Pi supervision gateway, Wi-Fi power save off)
-
+![Grafana supervision dashboard](docs/grafana-dashboard.png)
 The design follows practices from industrial control systems: fixed-period acquisition, 4-20 mA loop diagnostics (NAMUR NE43), alarm handling with acknowledgement (ISA-18.2 style), and a task watchdog that resets the node into a safe state if any task hangs.
 
 ## Architecture
